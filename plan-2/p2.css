@@ -20,7 +20,7 @@
 .tile .t b{display:block;font:400 34px/1 var(--f-d)}
 .tile .t small{opacity:.85}
 .tile.nt::after{background:none}.tile.nt .t{color:var(--ink)}
-.tile.nt .big2{position:absolute;top:22px;left:22px;font:400 90px/1 var(--f-d);font-style:italic;color:rgba(161,40,106,.18)}
+.tile.nt .big2{position:absolute;top:22px;left:22px;font:400 90px/1 var(--f-d);font-style:italic;color:rgba(161,40,106,.6)}
 @media (max-width:900px){.split{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div{border-bottom:1px solid var(--line)}.tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.tiles{grid-template-columns:1fr}}
 .tile.nt .t b{display:none}
