@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Academy · Neha Chawla's Makeover & Academy, Swaroop Nagar</title>
+<meta name="description" content="Makeup, nail and hair courses at Neha Chawla Academy, Swaroop Nagar.">
+<meta name="theme-color" content="#FBF5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css"><link rel="stylesheet" href="p2.css">
+<style>
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.course .ic{width:56px;height:56px;border-radius:16px;background:var(--bg2);display:grid;place-items:center;font-size:26px}
+.course h3{font:400 30px var(--f-d)}
+.course ul{list-style:none;color:var(--ink2);font-size:14.5px;display:grid;gap:6px;margin-bottom:10px}
+.course li::before{content:"✓ ";color:var(--plum);font-weight:700}
+.course .btn{margin-top:auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{counter-increment:s;border-top:2px solid var(--plum);padding-top:16px}
+.step::before{content:"0" counter(s);font:400 40px var(--f-d);color:var(--plum)}
+.step b{display:block;margin-top:6px}.step p{color:var(--ink2);font-size:14.5px}
+@media (max-width:900px){.courses{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+</style></head><body>
+
+<main><section class="wrap phead"><p class="crumb"><a href="index.html">Home</a> / Academy</p><div class="split" style="align-items:end"><div><h1 class="d">Learn the craft. <em>Own a chair.</em></h1><p>Hands-on courses at the same studio where the artists work every day. Batches, duration and fees are shared on WhatsApp.</p></div><div class="arch rv" style="max-width:340px;justify-self:end;width:100%"><img src="../img/nails-art.jpg" alt="Nail art at the academy"></div></div></section>
+<section class="sec wrap"><div class="sh"><div><span class="ov">Courses</span><h2 class="d">Pick your <em>path.</em></h2></div></div>
+<div class="courses">
+ <div class="course rv"><span class="ic">💄</span><h3>Makeup artistry</h3><ul><li>Skin prep and base</li><li>Party and engagement looks</li><li>Bridal makeup and hair</li></ul><a class="btn b-plum" data-wa="Hi! I'd like details of the makeup course.">Ask for details</a></div>
+ <div class="course rv"><span class="ic">💅</span><h3>Nail art &amp; extensions</h3><ul><li>Gel polish and extensions</li><li>Chrome, cat-eye, 3D art</li><li>Bridal nail sets</li></ul><a class="btn b-plum" data-wa="Hi! I'd like details of the nail course.">Ask for details</a></div>
+ <div class="course rv"><span class="ic">✂️</span><h3>Hair</h3><ul><li>Styling and blow-dry</li><li>Keratin and smoothening</li><li>Colour basics</li></ul><a class="btn b-plum" data-wa="Hi! I'd like details of the hair course.">Ask for details</a></div>
+</div></section>
+<section class="sec wrap" style="padding-top:0"><div class="sh"><div><span class="ov">How it works</span><h2 class="d">From enquiry to <em>first client.</em></h2></div></div><div class="steps"><div class="step"><b>Enquire</b><p>Message us for batches and fees.</p></div><div class="step"><b>Visit</b><p>See the studio and meet the trainers.</p></div><div class="step"><b>Train</b><p>Practise real looks, step by step.</p></div><div class="step"><b>Start</b><p>Build your portfolio and clients.</p></div></div><p class="tc" style="margin-top:20px">Course topics are an example; the studio will confirm the syllabus.</p></section></main><script src="../assets/data.js"></script><script src="p2.js"></script><script>
+P2('academy');</script></body></html>

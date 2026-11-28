@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home · Neha Chawla's Makeover & Academy, Swaroop Nagar</title>
+<meta name="description" content="Unisex salon and academy in Swaroop Nagar: makeup, nails, lashes, hair, permanent makeup, skin.">
+<meta name="theme-color" content="#FBF5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css"><link rel="stylesheet" href="p2.css">
+<style>
+.hero{padding:70px 0 60px}
+.hero h1{font-size:clamp(56px,7.6vw,120px)}
+.hero p{font-size:18px;color:var(--ink2);max-width:470px;margin:22px 0 30px}
+.stack{position:relative;height:620px}
+.stack .arch{position:absolute;width:60%;right:0;top:0}
+.stack .sm{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:3/4;border-radius:26px;overflow:hidden;border:8px solid #fff;box-shadow:var(--sh)}
+.stack .sm img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:30%;top:6%;width:130px;height:130px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;text-align:center;font:400 34px/1 var(--f-d);box-shadow:var(--sh);z-index:2;align-content:center}
+.badge small{display:block;font:600 10px var(--f-u);letter-spacing:.08em;margin-top:6px;padding:0 10px}
+.quote{text-align:center;max-width:900px;margin:0 auto}
+.quote p{font:400 clamp(30px,3.6vw,48px)/1.15 var(--f-d)}
+.quote p em{color:var(--plum)}
+@media (max-width:900px){.stack{height:460px}}
+</style></head><body>
+
+<main>
+<section class="wrap hero"><div class="split">
+ <div class="rv"><span class="ov">Swaroop Nagar · Unisex salon &amp; academy</span>
+  <h1 class="d" style="margin-top:14px">Your look, <em>finished</em> by hand.</h1>
+  <p>Bridal and party makeup, keratin and silk therapy, gel nails, lashes, permanent makeup and skin, at one studio on Shiv Mandir Road.</p>
+  <div class="ctas"><a class="btn b-plum" href="contact.html">Book an appointment</a><a class="btn b-line" href="services.html">Explore services</a></div></div>
+ <div class="stack rv"><div class="arch"><img src="../img/makeup-engagement.jpg" alt="Engagement makeup by the studio"></div><div class="sm"><img src="../img/nails-3d.jpg" alt="3D nail art"></div><div class="badge">4.6★<small>321 GOOGLE REVIEWS</small></div></div>
+</div></section>
+<div class="wrap"><div class="nums rv"><div><b>6</b><span>departments under one roof</span></div><div><b>4.6★</b><span>Google rating, 321 reviews</span></div><div><b>4.6K</b><span>Instagram followers</span></div><div><b>14 hrs</b><span>open every day, 8am–10pm</span></div></div></div>
+<section class="sec wrap"><div class="sh"><div><span class="ov">Departments</span><h2 class="d">Choose your <em>chair.</em></h2></div><a class="btn b-line" href="services.html">All services →</a></div><div class="tiles" id="tiles"></div></section>
+<section class="sec wrap" style="padding-top:0"><div class="quote rv"><span class="ov">The studio</span><p style="margin-top:16px">Six departments, one team, <em>every look finished by hand</em> on Shiv Mandir Road.</p><a class="btn b-plum" style="margin-top:30px" href="gallery.html">See our work</a></div></section>
+</main><script src="../assets/data.js"></script><script src="p2.js"></script><script>document.getElementById('tiles').innerHTML=SVC.map(s=>`<a class="tile rv ${s.img?'':'nt'}" href="services.html#${s.id}">${s.img?`<img src="../img/${s.img}.jpg" alt="${s.name}" loading="lazy">`:`<span class="big2">${s.name}</span>`}<span class="t"><b>${s.name}</b><small>${s.blurb}</small></span></a>`).join('');
+P2('index');</script></body></html>

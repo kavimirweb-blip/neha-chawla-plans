@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Owner dashboard · Neha Chawla's Makeover & Academy</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2B1322">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* PLAN 3 owner dashboard (design preview, sample data). Modelled on Fresha / Vagaro business views, in the studio's plum. */
+:root{--bg:#F7F2F5;--card:#fff;--ink:#2B1322;--ink2:#6E5363;--mute:#9A8290;--line:#EDE2E8;--plum:#A1286A;--plum2:#7C1B50;--blush:#F2C6DA;--ok:#1E8E3E;--warn:#C27C0E;--bad:#B3261E;--f-d:'DM Serif Display',Georgia,serif;--f-u:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--f-u);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px;border-radius:6px}
+.pv{background:var(--plum);color:#fff;text-align:center;font-size:12.5px;padding:7px 12px}.pv a{color:#fff;text-decoration:underline}
+/* login */
+.login{min-height:calc(100vh - 34px);display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#4a1f38,#2B1322 60%);padding:20px}
+.lc{background:#fff;border-radius:26px;padding:36px;width:min(380px,100%);text-align:center}
+.lc h1{font:400 34px var(--f-d)}
+.pins{display:flex;gap:10px;justify-content:center;margin:22px 0 10px}
+.pins input{width:54px;height:62px;border-radius:14px;border:1.5px solid var(--line);text-align:center;font:600 24px var(--f-u);outline:0}
+.pins input:focus{border-color:var(--plum)}
+/* app */
+.app{display:none;grid-template-columns:240px 1fr;min-height:calc(100vh - 34px)}
+.app.on{display:grid}
+.side{background:var(--ink);color:#E9D6E0;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font:400 22px/1 var(--f-d);color:#fff;padding:4px 10px 20px}
+.brand small{display:block;font:600 10px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:var(--blush);margin-top:6px}
+.side button{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;font-weight:500;text-align:left;color:#D8C2CE}
+.side button:hover{background:rgba(255,255,255,.06);color:#fff}
+.side button.on{background:var(--plum);color:#fff}
+.side .sp{margin-top:auto;font-size:12px;color:#B79AAA;padding:10px}
+.main{padding:26px 30px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.top h2{font:400 34px var(--f-d)}
+.top .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{height:40px;padding:0 16px;border-radius:10px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.bp{background:var(--plum);color:#fff}.bl{border:1px solid var(--line);background:#fff}
+.me{width:40px;height:40px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:400 18px var(--f-d);color:var(--plum2)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kpi small{color:var(--mute);font-weight:600;font-size:12.5px}
+.kpi b{display:block;font:400 32px/1.1 var(--f-d);margin:6px 0 2px}
+.kpi .d{font-size:12.5px;color:var(--ok);font-weight:600}
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card h3{font:400 22px var(--f-d);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.card h3 small{font:500 12.5px var(--f-u);color:var(--mute)}
+.chart{width:100%;height:220px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13.5px}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--plum)}
+.bar span:last-child{text-align:right;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#FCF8FA}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-ok{background:#E3F6EA;color:var(--ok)}.p-wa{background:#FFF3DC;color:var(--warn)}.p-no{background:#FDE7E6;color:var(--bad)}.p-in{background:#EDE7FF;color:#5B3BD6}.p-new{background:var(--plum);color:#fff}
+select.st{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{height:36px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:#fff;min-width:220px;outline:0}
+.cal{display:grid;grid-template-columns:70px repeat(5,minmax(140px,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-width:780px}
+.cal div{border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-height:54px;padding:6px;font-size:12.5px;position:relative}
+.cal .h{background:#FCF8FA;font-weight:600;min-height:auto;padding:10px 8px}
+.cal .t{color:var(--mute);text-align:right;font-size:12px}
+.ev{border-radius:8px;padding:6px 8px;color:#fff;font-size:12px;line-height:1.3}
+.ev b{display:block;font-size:12.5px}
+.staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+.sc .hd{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:400 20px var(--f-d);flex:none}
+.sc .hd b{display:block}.sc .hd small{color:var(--mute)}
+.sc .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2)}
+.sc .row b{color:var(--ink)}
+.att{display:flex;gap:6px}
+.att button{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.att button.on.p{background:#E3F6EA;border-color:var(--ok);color:var(--ok)}
+.att button.on.a{background:#FDE7E6;border-color:var(--bad);color:var(--bad)}
+.att button.on.l{background:#FFF3DC;border-color:var(--warn);color:var(--warn)}
+.sumrow{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.sumrow .kpi{flex:1;min-width:160px}
+.pe{width:90px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;text-align:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;transition:all .3s;pointer-events:none;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+.mtop{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.staff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+ .app.on{display:block}
+ .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:50;gap:2px;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .side .brand,.side .sp{display:none}
+ .side button{flex:none;flex-direction:column;gap:2px;font-size:11px;padding:8px 10px}
+ .main{padding:18px 14px 100px}
+ .staff{grid-template-columns:1fr}
+ .search{min-width:0;flex:1}
+ .top h2{font-size:28px}
+}
+</style></head>
+<body>
+<div class="pv">Plan 3 · owner dashboard preview · all staff, salary and payment data is SAMPLE · <a href="index.html">← customer site</a> · <a href="../index.html">plans</a></div>
+
+<section class="login" id="login"><div class="lc">
+ <div class="me" style="margin:0 auto 14px;width:56px;height:56px;font-size:24px">N</div>
+ <h1>Owner login</h1><p style="color:var(--mute);margin-top:4px">Neha Chawla's Makeover & Academy</p>
+ <div class="pins" id="pins"><input maxlength="1" inputmode="numeric" aria-label="PIN digit 1"><input maxlength="1" inputmode="numeric" aria-label="PIN digit 2"><input maxlength="1" inputmode="numeric" aria-label="PIN digit 3"><input maxlength="1" inputmode="numeric" aria-label="PIN digit 4"></div>
+ <p style="font-size:12.5px;color:var(--mute)">Preview: any 4 digits open the dashboard.</p>
+</div></section>
+
+<div class="app" id="app">
+ <aside class="side" id="side">
+  <div class="brand">Neha Chawla<small>Studio dashboard</small></div>
+  <button data-v="dash" class="on">📊 <span>Overview</span></button>
+  <button data-v="book">📅 <span>Bookings</span></button>
+  <button data-v="cal">🗓️ <span>Calendar</span></button>
+  <button data-v="staff">👥 <span>Staff</span></button>
+  <button data-v="pay">💰 <span>Salaries</span></button>
+  <button data-v="txn">💳 <span>Payments</span></button>
+  <button data-v="svc">💅 <span>Services</span></button>
+  <button data-v="cust">🧾 <span>Customers</span></button>
+  <div class="sp">Sample data · design preview</div>
+ </aside>
+ <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/data.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rupee=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+/* ---------- login ---------- */
+const pins=$$('#pins input');pins[0].focus();
+pins.forEach((p,i)=>{p.oninput=()=>{p.value=p.value.replace(/\D/g,'');if(p.value&&i<3)pins[i+1].focus();if(pins.every(x=>x.value)){$('#login').style.display='none';$('#app').classList.add('on');go('dash')}};p.onkeydown=e=>{if(e.key==='Backspace'&&!p.value&&i)pins[i-1].focus()}});
+/* ---------- sample data ---------- */
+const STAFF=[{id:1,n:'Neha (owner)',r:'Lead makeup artist',c:'#A1286A',sal:0,com:0,own:1},{id:2,n:'Riya',r:'Senior hair stylist',c:'#7C1B50',sal:28000,com:10},{id:3,n:'Simran',r:'Nail artist',c:'#C9A45C',sal:22000,com:10},{id:4,n:'Pooja',r:'Lash & PMU artist',c:'#5B3A4D',sal:25000,com:12},{id:5,n:'Aman',r:'Hair stylist (men)',c:'#B46A8C',sal:20000,com:8},{id:6,n:'Kavita',r:'Skin therapist',c:'#8E5B78',sal:21000,com:8}];
+const ATT={};STAFF.forEach(s=>ATT[s.id]=s.id===5?'l':'p');
+const PAID={};
+const NAMES=['Ananya S.','Priya M.','Kritika J.','Neelam K.','Shreya A.','Mehak G.','Tanvi R.','Sonal B.','Ishita P.','Rahul V.','Nikita D.','Payal T.'];
+const today=new Date();const iso=d=>d.toISOString().slice(0,10);
+const ALL_ITEMS=SVC.flatMap(s=>s.items.map(i=>({n:i[0],p:i[1],cat:s.name})));
+const ARTMAP={Makeup:'Neha (owner)',Hair:'Riya',Nails:'Simran',Lashes:'Pooja','Permanent makeup':'Pooja',Skin:'Kavita'};
+const TIMES=['09:30','11:00','12:30','14:00','15:30','17:00','18:30'];
+let BK=[];
+for(let i=0;i<26;i++){const it=ALL_ITEMS[(i*7)%ALL_ITEMS.length];const d=new Date(today);d.setDate(d.getDate()+((i%7)-2));const st=d<new Date(iso(today))?(i%6===0?'No-show':'Completed'):(i%5===0?'Pending':'Confirmed');
+ BK.push({id:'NC'+(2300+i),name:NAMES[i%NAMES.length],phone:'98'+String(10000000+i*7919).slice(0,8),services:it.n,artist:ARTMAP[it.cat],date:iso(d),time:TIMES[i%TIMES.length],total:it.p,paid:st==='Pending'?0:Math.round(it.p*(i%3?0.2:1)),method:['UPI','Card','UPI','Cash'][i%4],status:st,src:i%3?'Website':'Walk-in'})}
+try{const L=JSON.parse(localStorage.getItem('nc_bookings')||'[]');L.forEach(b=>{b.isNew=1});BK=[...L,...BK]}catch(e){}
+const pill=s=>`<span class="pill ${s==='Confirmed'?'p-ok':s==='Pending'?'p-wa':s==='No-show'||s==='Cancelled'?'p-no':s==='Completed'?'p-in':''}">${s}</span>`;
+const fmtD=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+/* ---------- views ---------- */
+function go(v){$$('#side button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));V[v]();scrollTo(0,0)}
+$('#side').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+const head=(t,extra)=>`<div class="top"><h2>${t}</h2><div class="r">${extra||''}<span class="me" title="Neha">N</span></div></div>`;
+const V={
+dash(){const td=BK.filter(b=>b.date===iso(today)),rev=BK.filter(b=>b.status!=='No-show').reduce((s,b)=>s+b.paid,0),newb=BK.filter(b=>b.isNew);
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-6+i);return d});
+ const vals=days.map((d,i)=>BK.filter(b=>b.date===iso(d)).reduce((s,b)=>s+b.total,0)+[8200,11500,9400,14800,12100,16900,10400][i]);
+ const mx=Math.max(...vals),W=600,H=200,pts=vals.map((v,i)=>[i*(W/6),H-20-(v/mx)*(H-50)]);
+ const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const byCat=SVC.map(s=>({n:s.name,v:BK.filter(b=>ALL_ITEMS.find(x=>x.n===b.services.split(', ')[0])?.cat===s.name).reduce((a,b)=>a+b.total,0)}));const cm=Math.max(...byCat.map(x=>x.v),1);
+ $('#main').innerHTML=head('Good morning, Neha','<a class="btn bl" href="index.html">View site</a>')+
+ (newb.length?`<div class="card" style="margin-bottom:14px;border-color:var(--plum)"><h3>New online bookings <small>from the website</small></h3>${newb.slice(0,3).map(b=>`<p style="margin:4px 0"><span class="pill p-new">NEW</span> <b>${esc(b.name)}</b> · ${esc(b.services)} · ${fmtD(b.date)}, ${b.time} · paid ${rupee(b.paid)} by ${b.method}</p>`).join('')}</div>`:'')+
+ `<div class="kpis"><div class="kpi"><small>Today's appointments</small><b>${td.length}</b><span class="d">${td.filter(b=>b.status==='Confirmed').length} confirmed</span></div><div class="kpi"><small>Collected (this period)</small><b>${rupee(rev)}</b><span class="d">▲ online + walk-in</span></div><div class="kpi"><small>Online bookings</small><b>${BK.filter(b=>b.src==='Website').length}</b><span class="d">via website</span></div><div class="kpi"><small>Staff present today</small><b>${Object.values(ATT).filter(x=>x!=='a').length}/${STAFF.length}</b><span class="d" style="color:var(--warn)">${Object.values(ATT).filter(x=>x==='l').length} on leave</span></div></div>
+ <div class="g2"><div class="card"><h3>Revenue, last 7 days <small>sample</small></h3><svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Revenue chart"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A1286A" stop-opacity=".25"/><stop offset="1" stop-color="#A1286A" stop-opacity="0"/></linearGradient></defs><path d="${path} L${W} ${H} L0 ${H}Z" fill="url(#gr)"/><path d="${path}" fill="none" stroke="#A1286A" stroke-width="3" stroke-linejoin="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#A1286A" stroke-width="2"/><text x="${p[0]}" y="${H-2}" font-size="11" fill="#9A8290" text-anchor="${i===0?'start':i===6?'end':'middle'}">${days[i].toLocaleDateString('en-IN',{weekday:'short'})}</text>`).join('')}</svg></div>
+ <div class="card"><h3>By department</h3><div class="bars">${byCat.map(c=>`<div class="bar"><span>${c.n}</span><i style="width:${Math.max(4,c.v/cm*100)}%"></i><span>${rupee(c.v)}</span></div>`).join('')}</div></div></div>
+ <div class="card"><h3>Today's schedule <small>${today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small></h3><div class="tw"><table><thead><tr><th>Time</th><th>Client</th><th>Service</th><th>Artist</th><th>Status</th></tr></thead><tbody>${td.sort((a,b)=>a.time.localeCompare(b.time)).map(b=>`<tr><td><b>${b.time}</b></td><td>${esc(b.name)}${b.isNew?' <span class="pill p-new">NEW</span>':''}</td><td>${esc(b.services)}</td><td>${esc(b.artist)}</td><td>${pill(b.status)}</td></tr>`).join('')||'<tr><td colspan="5" style="color:var(--mute)">No appointments today.</td></tr>'}</tbody></table></div></div>`},
+book(){let F='All',Q='';const draw=()=>{const l=BK.filter(b=>(F==='All'||b.status===F)&&(!Q||(b.name+b.services+b.id).toLowerCase().includes(Q)));
+ $('#tb').innerHTML=l.map(b=>`<tr><td><b>${b.id}</b>${b.isNew?' <span class="pill p-new">NEW</span>':''}</td><td>${esc(b.name)}<br><small style="color:var(--mute)">${esc(b.phone)}</small></td><td>${esc(b.services)}</td><td>${esc(b.artist)}</td><td>${fmtD(b.date)}, ${b.time}</td><td>${rupee(b.total)}<br><small style="color:var(--mute)">paid ${rupee(b.paid)}</small></td><td>${b.src}</td><td><select class="st" data-id="${b.id}">${['Confirmed','Pending','Completed','No-show','Cancelled'].map(s=>`<option ${s===b.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');$('#bc').textContent=l.length+' bookings'};
+ $('#main').innerHTML=head('Bookings','<button class="btn bp" id="addB">+ Walk-in booking</button>')+`<div class="filters" id="bf">${['All','Confirmed','Pending','Completed','No-show'].map(s=>`<button class="${s==='All'?'on':''}">${s}</button>`).join('')}<input class="search" id="bs" placeholder="Search client, service or ID"><span id="bc" style="margin-left:auto;color:var(--mute);align-self:center"></span></div><div class="card tw"><table><thead><tr><th>ID</th><th>Client</th><th>Service</th><th>Artist</th><th>When</th><th>Amount</th><th>Source</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+ $('#bf').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.textContent;$$('#bf button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+ $('#bs').oninput=e=>{Q=e.target.value.toLowerCase();draw()};
+ $('#tb').onchange=e=>{const s=e.target.closest('.st');if(!s)return;BK.find(b=>b.id===s.dataset.id).status=s.value;toast(`${s.dataset.id} marked ${s.value}`)};
+ $('#addB').onclick=()=>{BK.unshift({id:'NC'+(2900+BK.length),name:'Walk-in client',phone:'—',services:'Haircut & styling',artist:'Aman',date:iso(today),time:'16:00',total:600,paid:600,method:'Cash',status:'Confirmed',src:'Walk-in'});draw();toast('Walk-in booking added')};draw()},
+cal(){const art=STAFF.slice(0,5),td=BK.filter(b=>b.date===iso(today));const hrs=['09:30','11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
+ $('#main').innerHTML=head('Calendar · '+today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'}))+`<div class="card tw"><div class="cal"><div class="h"></div>${art.map(a=>`<div class="h"><span class="av" style="width:26px;height:26px;font-size:13px;display:inline-grid;vertical-align:middle;background:${a.c}">${a.n[0]}</span> ${a.n.split(' ')[0]}</div>`).join('')}${hrs.map(h=>`<div class="t">${h}</div>${art.map(a=>{const e=td.find(b=>b.time===h&&b.artist===a.n);return`<div>${e?`<div class="ev" style="background:${a.c}"><b>${esc(e.name)}</b>${esc(e.services)}</div>`:''}</div>`}).join('')}`).join('')}</div></div><p class="note">Drag-to-reschedule and blocking time off are part of the full build.</p>`},
+staff(){const draw=()=>{$('#sg').innerHTML=STAFF.map(s=>{const n=BK.filter(b=>b.artist===s.n).length,rv=BK.filter(b=>b.artist===s.n&&b.status!=='No-show').reduce((a,b)=>a+b.total,0);return`<div class="sc"><div class="hd"><span class="av" style="background:${s.c}">${s.n[0]}</span><div><b>${s.n}</b><small>${s.r}</small></div></div><div class="row"><span>Appointments</span><b>${n}</b></div><div class="row"><span>Service revenue</span><b>${rupee(rv)}</b></div><div class="row"><span>Commission</span><b>${s.com?s.com+'%':'—'}</b></div><div class="att" data-s="${s.id}"><button class="p ${ATT[s.id]==='p'?'on':''}" data-a="p">Present</button><button class="l ${ATT[s.id]==='l'?'on':''}" data-a="l">Leave</button><button class="a ${ATT[s.id]==='a'?'on':''}" data-a="a">Absent</button></div></div>`}).join('')};
+ $('#main').innerHTML=head('Staff & attendance','<button class="btn bp" onclick="toast(\'Add staff form opens here in the full build\')">+ Add staff</button>')+`<p style="color:var(--mute);margin:-10px 0 16px">Today's attendance · tap to mark. Sample team.</p><div class="staff" id="sg"></div>`;
+ $('#sg').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=+b.parentElement.dataset.s;ATT[s]=b.dataset.a;draw();toast('Attendance updated')};draw()},
+pay(){const mon=today.toLocaleDateString('en-IN',{month:'long',year:'numeric'});const rows=STAFF.filter(s=>!s.own).map(s=>{const rv=BK.filter(b=>b.artist===s.n&&b.status!=='No-show').reduce((a,b)=>a+b.total,0),com=rv*s.com/100,lv=ATT[s.id]==='a'?1:0,ded=Math.round(s.sal/30*lv);return{...s,rv,com,ded,net:s.sal+com-ded}});
+ const draw=()=>{const tot=rows.reduce((a,r)=>a+r.net,0),pd=rows.filter(r=>PAID[r.id]).reduce((a,r)=>a+r.net,0);
+ $('#main').innerHTML=head('Salaries · '+mon,'<button class="btn bl" onclick="toast(\'Payslips export as PDF in the full build\')">Export payslips</button>')+`<div class="sumrow"><div class="kpi"><small>Total payroll</small><b>${rupee(tot)}</b></div><div class="kpi"><small>Paid</small><b style="color:var(--ok)">${rupee(pd)}</b></div><div class="kpi"><small>Pending</small><b style="color:var(--warn)">${rupee(tot-pd)}</b></div></div>
+ <div class="card tw"><table><thead><tr><th>Staff</th><th>Base salary</th><th>Service revenue</th><th>Commission</th><th>Absence deduction</th><th>Net pay</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.n}</b><br><small style="color:var(--mute)">${r.r}</small></td><td>${rupee(r.sal)}</td><td>${rupee(r.rv)}</td><td>${rupee(r.com)} <small style="color:var(--mute)">(${r.com}%)</small></td><td>${r.ded?'−'+rupee(r.ded):'—'}</td><td><b>${rupee(r.net)}</b></td><td>${PAID[r.id]?'<span class="pill p-ok">Paid ✓</span>':`<button class="btn bp" style="height:34px" data-pay="${r.id}">Mark paid</button>`}</td></tr>`).join('')}</tbody></table></div><p class="note">Net pay = base + commission on services − absence. Rules are set with the studio during the build. Sample figures.</p>`;
+ $$('[data-pay]').forEach(b=>b.onclick=()=>{PAID[b.dataset.pay]=1;draw();toast('Salary marked as paid')})};draw()},
+txn(){const t=BK.filter(b=>b.paid>0);const on=t.filter(b=>b.method!=='Cash').reduce((a,b)=>a+b.paid,0),cash=t.filter(b=>b.method==='Cash').reduce((a,b)=>a+b.paid,0);
+ $('#main').innerHTML=head('Payments')+`<div class="sumrow"><div class="kpi"><small>Online (Razorpay)</small><b>${rupee(on)}</b><span class="d">settles to bank T+2</span></div><div class="kpi"><small>Cash at studio</small><b>${rupee(cash)}</b></div><div class="kpi"><small>Due at studio</small><b>${rupee(BK.filter(b=>b.status!=='No-show').reduce((a,b)=>a+b.total-b.paid,0))}</b></div></div><div class="card tw"><table><thead><tr><th>Payment</th><th>Booking</th><th>Client</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead><tbody>${t.map((b,i)=>`<tr><td><small style="font-family:monospace">pay_${(b.id+'Xk29').slice(-8)}${i}</small></td><td>${b.id}</td><td>${esc(b.name)}</td><td>${b.method}</td><td><b>${rupee(b.paid)}</b></td><td><span class="pill p-ok">Captured</span></td></tr>`).join('')}</tbody></table></div><p class="note">Razorpay payment IDs and settlements appear here automatically in the live build. Sample data.</p>`},
+svc(){$('#main').innerHTML=head('Services & prices','<button class="btn bp" onclick="toast(\'Prices saved (preview)\')">Save prices</button>')+SVC.map(s=>`<div class="card" style="margin-bottom:12px"><h3>${s.name} <small>${s.items.length} services · shown on the website</small></h3><div class="tw"><table><tbody>${s.items.map(i=>`<tr><td>${i[0]}</td><td style="text-align:right">₹ <input class="pe" value="${i[1]}" aria-label="Price for ${i[0]}"></td><td style="width:110px"><label style="font-size:13px"><input type="checkbox" checked> Online</label></td></tr>`).join('')}</tbody></table></div></div>`).join('')+'<p class="note">Change a price here and the website updates. Sample prices.</p>'},
+cust(){const m={};BK.forEach(b=>{m[b.name]=m[b.name]||{n:b.name,ph:b.phone,v:0,s:0,last:b.date};m[b.name].v++;m[b.name].s+=b.total;if(b.date>m[b.name].last)m[b.name].last=b.date});const l=Object.values(m).sort((a,b)=>b.s-a.s);
+ $('#main').innerHTML=head('Customers','<button class="btn bl" onclick="toast(\'WhatsApp broadcast to selected clients in the full build\')">Send offer on WhatsApp</button>')+`<div class="card tw"><table><thead><tr><th>Client</th><th>Phone</th><th>Visits</th><th>Total spent</th><th>Last visit</th></tr></thead><tbody>${l.map(c=>`<tr><td><b>${esc(c.n)}</b></td><td>${esc(c.ph)}</td><td>${c.v}</td><td>${rupee(c.s)}</td><td>${fmtD(c.last)}</td></tr>`).join('')}</tbody></table></div>`}
+};
+</script>
+</body></html>

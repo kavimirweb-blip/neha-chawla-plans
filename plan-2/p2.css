@@ -1,0 +1,25 @@
+/* PLAN 2 · ₹20,000 · "Professional": 5 pages. Idea: an editorial salon magazine, each page a spread (Blushington calm + Geetanjali editorial). */
+.phead{padding:70px 0 40px;border-bottom:1px solid var(--line)}
+.phead h1{font-size:clamp(52px,7vw,110px);margin-top:12px}
+.phead p{max-width:560px;color:var(--ink2);font-size:18px;margin-top:16px}
+.crumb{font-size:13px;color:var(--mute)}.crumb a{color:var(--plum)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.arch{border-radius:300px 300px 28px 28px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--sh);border:8px solid #fff}
+.arch img{width:100%;height:100%;object-fit:cover}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.nums div{padding:30px 20px;border-right:1px solid var(--line)}.nums div:last-child{border-right:0}
+.nums b{display:block;font:400 48px/1 var(--f-d);color:var(--plum)}
+.nums span{font-size:14px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(140deg,var(--bg2),var(--blush));display:block}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(43,19,34,.78))}
+.tile .t{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:#fff}
+.tile .t b{display:block;font:400 34px/1 var(--f-d)}
+.tile .t small{opacity:.85}
+.tile.nt::after{background:none}.tile.nt .t{color:var(--ink)}
+.tile.nt .big2{position:absolute;top:22px;left:22px;font:400 90px/1 var(--f-d);font-style:italic;color:rgba(161,40,106,.18)}
+@media (max-width:900px){.split{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div{border-bottom:1px solid var(--line)}.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}}

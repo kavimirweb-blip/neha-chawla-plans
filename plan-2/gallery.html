@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gallery · Neha Chawla's Makeover & Academy, Swaroop Nagar</title>
+<meta name="description" content="Real work from the studio: makeup, hair and nails.">
+<meta name="theme-color" content="#FBF5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css"><link rel="stylesheet" href="p2.css">
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:14px;background:var(--card)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.masonry{columns:4 240px;column-gap:14px}
+.masonry figure{break-inside:avoid;margin:0 0 14px;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in}
+.masonry img{width:100%}
+.masonry figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(43,19,34,.92);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}.lb img{max-height:88vh;border-radius:18px}
+.lb button{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;background:#fff;font-size:22px}
+</style></head><body>
+
+<main><section class="wrap phead"><p class="crumb"><a href="index.html">Home</a> / Gallery</p><h1 class="d">Fresh from <em>the chair.</em></h1><p>Real clients, real results, straight from our Instagram.</p></section>
+<section class="sec wrap" style="padding-top:40px"><div class="filters" id="gf"><button class="on" data-f="all">All</button><button data-f="makeup">Makeup</button><button data-f="hair">Hair</button><button data-f="nails">Nails</button></div><div class="masonry" id="mas"></div>
+<div class="ctas" style="justify-content:center;margin-top:30px"><a class="btn b-line" target="_blank" rel="noopener" href="https://www.instagram.com/neha_makeoversacademy/">More on Instagram</a></div></section>
+<div class="lb" id="lb"><button aria-label="Close">×</button><img alt=""></div></main><script src="../assets/data.js"></script><script src="p2.js"></script><script>const G=[['makeup-engagement','makeup','Engagement look'],['hair-gloss','hair','Gloss & smoothening'],['nails-3d','nails','3D nail art'],['hair-after','hair','Silk-straight finish'],['nails-art','nails','Bridal nail art'],['nails-gold','nails','Gold foil'],['hair-before','hair','Before treatment'],['nails-pink','nails','Pink chrome'],['nails-nude','nails','Nude glitter'],['hair-before2','hair','Before treatment']];
+const mas=document.getElementById('mas');function draw(f){mas.innerHTML=G.filter(g=>f==='all'||g[1]===f).map(g=>`<figure><img src="../img/${g[0]}.jpg" alt="${g[2]}" loading="lazy"><figcaption>${g[2]}</figcaption></figure>`).join('')}draw('all');
+document.getElementById('gf').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...document.querySelectorAll('#gf button')].forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.f)};
+const lb=document.getElementById('lb');mas.onclick=e=>{const i=e.target.closest('img');if(!i)return;lb.querySelector('img').src=i.src;lb.classList.add('on')};lb.onclick=()=>lb.classList.remove('on');
+P2('gallery');</script></body></html>

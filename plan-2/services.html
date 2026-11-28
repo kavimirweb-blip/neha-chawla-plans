@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Services · Neha Chawla's Makeover & Academy, Swaroop Nagar</title>
+<meta name="description" content="Makeup, hair, nails, lashes, permanent makeup and skin services in Swaroop Nagar.">
+<meta name="theme-color" content="#FBF5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css"><link rel="stylesheet" href="p2.css">
+<style>
+.svcs{display:grid;gap:18px}
+.srow{display:grid;grid-template-columns:320px 1fr;gap:34px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;align-items:center}
+.srow .im{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(140deg,var(--bg2),var(--blush));display:grid;place-items:center}
+.srow .im img{width:100%;height:100%;object-fit:cover}
+.srow .im span{font:400 44px var(--f-d);font-style:italic;color:var(--plum);text-align:center;padding:10px}
+.srow h2{font:400 40px var(--f-d)}
+.srow p{color:var(--ink2);margin:6px 0 14px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-bottom:16px}
+.list div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.list div span:last-child{color:var(--mute);font-size:13px;white-space:nowrap}
+@media (max-width:900px){.srow{grid-template-columns:1fr}.list{grid-template-columns:1fr}}
+</style></head><body>
+
+<main><section class="wrap phead"><p class="crumb"><a href="index.html">Home</a> / Services</p><h1 class="d">The <em>menu.</em></h1><p>Every service is priced after a quick look at your hair, nails or skin, so we confirm the price on WhatsApp before your visit.</p></section>
+<section class="sec wrap" style="padding-top:50px"><div class="svcs" id="svcs"></div></section></main><script src="../assets/data.js"></script><script src="p2.js"></script><script>document.getElementById('svcs').innerHTML=SVC.map(s=>`<article class="srow rv" id="${s.id}"><div class="im">${s.img?`<img src="../img/${s.img}.jpg" alt="${s.name}" loading="lazy">`:`<span>${s.name}</span>`}</div><div><span class="tag">${s.items.length} services</span><h2 style="margin-top:8px">${s.name}</h2><p>${s.blurb}</p><div class="list">${s.items.map(i=>`<div><span>${i[0]}</span><span>price on enquiry</span></div>`).join('')}</div><div class="ctas"><a class="btn b-plum" href="contact.html?s=${s.id}">Book ${s.name.toLowerCase()}</a><a class="btn b-line" data-wa="Hi! Could you share prices for ${s.name.toLowerCase()}?">Ask prices</a></div></div></article>`).join('');
+P2('services');</script></body></html>

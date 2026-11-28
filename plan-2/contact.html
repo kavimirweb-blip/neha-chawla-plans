@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book & contact · Neha Chawla's Makeover & Academy, Swaroop Nagar</title>
+<meta name="description" content="Book an appointment. Your form goes straight to the studio on WhatsApp.">
+<meta name="theme-color" content="#FBF5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css"><link rel="stylesheet" href="p2.css">
+<style>
+.bk{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.form h2{font:400 36px var(--f-d);margin-bottom:6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px;margin-top:14px}
+.fld>label{font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px;outline:0;width:100%}
+.fld textarea{height:96px;padding:12px 14px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--plum);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;height:40px;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;background:var(--bg)}
+.chips input:checked+span{background:var(--plum);color:#fff;border-color:var(--plum)}
+.chips input:focus-visible+span{outline:2px solid var(--plum);outline-offset:2px}
+.err{color:#B3261E;font-size:13px;margin-top:10px;display:none}
+.preview{background:var(--ink);color:#fff;border-radius:28px;padding:28px;position:sticky;top:100px}
+.bubble{background:#DCF8C6;color:#111;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:14px;white-space:pre-wrap;margin:16px 0;line-height:1.5;min-height:160px}
+.info{margin-top:18px;display:grid;gap:10px;font-size:14.5px;color:#E9D6E0}
+@media (max-width:900px){.bk{grid-template-columns:1fr}.f2{grid-template-columns:1fr}.preview{position:static}.form{padding:22px}}
+</style></head><body>
+
+<main><section class="wrap phead"><p class="crumb"><a href="index.html">Home</a> / Book &amp; contact</p><h1 class="d">Book your <em>slot.</em></h1><p>Fill this in once. It opens WhatsApp with everything typed out, so the studio can confirm your time and price in one reply.</p></section>
+<section class="sec wrap" style="padding-top:40px"><div class="bk">
+<form class="form rv" id="f" novalidate><h2>Appointment request</h2><p class="tc">Fields marked * are needed.</p>
+ <div class="f2"><div class="fld"><label for="nm">Your name *</label><input id="nm" required placeholder="Full name" autocomplete="name"></div><div class="fld"><label for="ph">Mobile *</label><input id="ph" required inputmode="numeric" placeholder="10-digit number" autocomplete="tel"></div></div>
+ <div class="fld"><label>Service *</label><div class="chips" id="svcC"></div></div>
+ <div class="fld"><label for="det">What exactly?</label><select id="det"></select></div>
+ <div class="f2"><div class="fld"><label for="dt">Preferred date *</label><input id="dt" type="date" required></div><div class="fld"><label for="tm">Preferred time</label><select id="tm"><option>Morning (8–12)</option><option>Afternoon (12–4)</option><option>Evening (4–8)</option><option>Late (8–10)</option></select></div></div>
+ <div class="fld"><label for="nt">Anything we should know?</label><textarea id="nt" placeholder="Event date, outfit colour, hair length, allergies…"></textarea></div>
+ <p class="err" id="err">Please add your name, a 10-digit mobile number and a date.</p>
+ <button class="btn b-wa" style="margin-top:20px;width:100%">Send request on WhatsApp →</button>
+</form>
+<aside class="preview rv"><span class="ov" style="color:var(--blush)">What the studio receives</span><div class="bubble" id="bub"></div>
+ <div class="info" id="info"></div>
+ <div style="margin-top:18px;border-radius:18px;overflow:hidden;height:200px"><iframe title="Map" loading="lazy" style="width:100%;height:100%;border:0" src="https://maps.google.com/maps?q=Neha%20Chawla%27s%20Makeover%20%26%20Academy%20Swaroop%20Nagar&z=15&output=embed"></iframe></div>
+</aside></div></section></main><script src="../assets/data.js"></script><script src="p2.js"></script><script>
+document.getElementById('info').innerHTML=`<div>📍 ${NC.addr}</div><div>🕗 ${NC.hours}</div><div>📞 <a href="tel:+${NC.phone}" style="color:#fff">${NC.phoneTxt}</a></div>`;
+const pre=new URLSearchParams(location.search).get('s')||'makeup';
+document.getElementById('svcC').innerHTML=SVC.map(s=>`<label><input type="radio" name="svc" value="${s.id}" ${s.id===pre?'checked':''}><span>${s.name}</span></label>`).join('');
+const dt=document.getElementById('dt');const t=new Date();t.setDate(t.getDate()+1);dt.min=new Date().toISOString().slice(0,10);dt.value=t.toISOString().slice(0,10);
+const cur=()=>SVC.find(x=>x.id===document.querySelector('[name=svc]:checked').value);
+function fillDet(){document.getElementById('det').innerHTML=cur().items.map(i=>`<option>${i[0]}</option>`).join('')+'<option>Not sure, please suggest</option>';msg()}
+function msg(){const v=id=>document.getElementById(id).value.trim();
+ const d=v('dt')?new Date(v('dt')).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}):'';
+ const m=`*New appointment request* (website)\n\nName: ${v('nm')||'…'}\nMobile: ${v('ph')||'…'}\nService: ${cur().name}, ${v('det')}\nDate: ${d||'…'}\nTime: ${v('tm')}${v('nt')?'\nNotes: '+v('nt'):''}`;document.getElementById('bub').textContent=m;return m}
+document.getElementById('svcC').onchange=fillDet;document.getElementById('f').oninput=msg;fillDet();
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const ok=document.getElementById('nm').value.trim()&&/^[6-9]\d{9}$/.test(document.getElementById('ph').value.replace(/\D/g,'').slice(-10))&&document.getElementById('dt').value;document.getElementById('err').style.display=ok?'none':'block';if(ok)window.open(NC.wa(msg()),'_blank')};
+P2('contact');</script></body></html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book online · Neha Chawla's Makeover & Academy, Swaroop Nagar</title>
+<meta name="description" content="Book makeup, hair, nails, lashes, PMU and skin appointments online at Neha Chawla's Makeover & Academy. Pick your artist and slot, pay securely.">
+<meta name="theme-color" content="#FBF5F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+/* PLAN 3 · ₹30,000 · "Complete": online booking + payment + owner dashboard.
+   Idea: the appointment card. The booking builds itself as a live ticket on the right (Fresha/Booksy flow, Blushington warmth). */
+.hero{padding:56px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(50px,6.6vw,100px)}
+.hero p{font-size:18px;color:var(--ink2);max-width:480px;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--ink2)}
+.trust b{color:var(--ink)}
+.hcard{position:relative}
+.hcard .ph{border-radius:30px;overflow:hidden;aspect-ratio:4/5;max-height:600px;box-shadow:var(--sh)}
+.hcard .ph img{width:100%;height:100%;object-fit:cover}
+.ticket{position:absolute;left:-30px;bottom:30px;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:var(--sh);width:270px}
+.ticket small{color:var(--mute);font-size:12px}
+.ticket b{display:block;font:400 22px var(--f-d);margin:2px 0 8px}
+.ticket .sl{display:flex;gap:6px;flex-wrap:wrap}
+.ticket .sl span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ticket .sl span.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+/* booking */
+.book{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
+.steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.steps button{height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);border:1px solid var(--line);background:var(--card);display:flex;gap:8px;align-items:center}
+.steps button i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-size:12px}
+.steps button.on{color:var(--ink);border-color:var(--ink)}.steps button.on i{background:var(--plum);color:#fff}
+.steps button.dn i{background:var(--ink);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;min-height:460px}
+.panel h3{font:400 32px var(--f-d);margin-bottom:4px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.cats button{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svl{display:grid;gap:10px}
+.sv{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:18px;cursor:pointer;transition:border-color .2s,background .2s}
+.sv:hover{border-color:var(--blush)}
+.sv.on{border-color:var(--plum);background:#FDF3F8}
+.sv b{display:block;font-weight:600}
+.sv small{color:var(--mute);font-size:13px}
+.sv .pr{font-weight:700;white-space:nowrap}
+.ck{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;font-size:14px}
+.sv.on .ck{background:var(--plum);border-color:var(--plum)}
+.samp{font-size:10.5px;font-weight:600;color:var(--mute);background:var(--bg2);border-radius:4px;padding:1px 6px;margin-left:6px}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.art{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;cursor:pointer;text-align:left}
+.art.on{border-color:var(--plum);background:#FDF3F8}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:400 22px var(--f-d);color:#fff;flex:none}
+.art b{display:block}.art small{color:var(--mute);font-size:13px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;margin-top:14px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:66px;padding:10px 0;border-radius:16px;border:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--mute)}
+.day b{display:block;font:400 24px var(--f-d);color:var(--ink)}
+.day.on{background:var(--ink);border-color:var(--ink);color:#E9D6E0}.day.on b{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:14px}
+.slot{height:44px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:14px}
+.slot:hover{border-color:var(--plum)}
+.slot.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.lg{font-size:12.5px;color:var(--mute);margin-top:10px}
+.fld{display:grid;gap:6px;margin-top:14px}
+.fld label{font-size:13px;font-weight:600}
+.fld input,.fld textarea{height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px;outline:0}
+.fld textarea{height:84px;padding:12px 14px}
+.fld input:focus,.fld textarea:focus{border-color:var(--plum);background:#fff}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.payopt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.po{border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left}
+.po.on{border-color:var(--plum);background:#FDF3F8}
+.po b{display:block}.po small{color:var(--mute);font-size:13px}
+.err{color:#B3261E;font-size:13px;margin-top:10px;display:none}
+.nav2{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.sum{position:sticky;top:96px;background:var(--ink);color:#fff;border-radius:28px;padding:26px}
+.sum h4{font:400 28px var(--f-d)}
+.sum .ln{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#E9D6E0}
+.sum .ln b{color:#fff}
+.sum .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:14px}
+.sum .empty{color:#B79AAA;padding:20px 0;font-size:14.5px}
+.sum .btn{width:100%;margin-top:16px}
+.sum .sec2{font-size:12px;color:#B79AAA;margin-top:12px;display:flex;gap:6px;align-items:center;justify-content:center}
+/* razorpay-style checkout */
+.rz{position:fixed;inset:0;z-index:100;background:rgba(20,10,16,.6);display:none;place-items:center;padding:16px}
+.rz.on{display:grid}
+.rzb{width:min(420px,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);animation:up .35s var(--ease)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.rzh{background:var(--ink);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center}
+.rzh .lg2{width:42px;height:42px;border-radius:10px;background:var(--plum);display:grid;place-items:center;font:400 20px var(--f-d)}
+.rzh b{display:block;font-size:15px}.rzh small{color:#C9B3BF;font-size:12px}
+.rzh .amt{margin-left:auto;text-align:right;font-weight:700;font-size:18px}
+.rzc{padding:16px 20px 20px}
+.rzc h6{font:600 12px var(--f-u);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:8px 0 10px}
+.rm{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #E6E6EA;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.rm.on{border-color:#3366FF;background:#F4F7FF}
+.rm .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:12px}
+.rzf{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid #EEE;font-size:12px;color:#888}
+.rzpay{width:100%;height:50px;border-radius:8px;background:#3366FF;color:#fff;font-weight:700;margin-top:8px}
+.rzproc{padding:50px 20px;text-align:center;display:none}
+.spin{width:48px;height:48px;border:3px solid #E6E6EA;border-top-color:#3366FF;border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(1turn)}}
+/* success */
+.ok{position:fixed;inset:0;z-index:110;background:var(--bg);overflow:auto;display:none}
+.ok.on{display:block;animation:up .4s var(--ease)}
+.okin{max-width:620px;margin:0 auto;padding:60px 20px;text-align:center}
+.tick{width:90px;height:90px;border-radius:50%;background:#E3F6EA;display:grid;place-items:center;margin:0 auto 20px}
+.okin h2{font-size:clamp(40px,6vw,64px)}
+.tk{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;text-align:left;margin:26px 0;position:relative}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.tk::before{left:-12px}.tk::after{right:-12px}
+.tk .r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tk .r span:first-child{color:var(--mute)}
+.svgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sg{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/5;background:linear-gradient(140deg,var(--bg2),var(--blush));cursor:pointer;text-align:left}
+.sg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.sg:hover img{transform:scale(1.05)}
+.sg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(43,19,34,.8))}
+.sg .t{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
+.sg .t b{display:block;font:400 30px var(--f-d)}
+.sg.nt::after{background:none}.sg.nt .t{color:var(--ink)}
+.sg .bg{position:absolute;top:18px;left:20px;font:400 70px/1 var(--f-d);font-style:italic;color:rgba(161,40,106,.18)}
+.adm{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 28px;flex-wrap:wrap}
+@media (max-width:980px){.book{grid-template-columns:1fr}.sum{position:static}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.ticket{left:10px}.svgrid{grid-template-columns:1fr 1fr}.arts,.payopt,.f2{grid-template-columns:1fr}.panel{padding:20px}.sv{grid-template-columns:1fr auto}.sv .ck{display:none}}
+</style></head>
+<body>
+<div class="pv">Plan 3 demo · ₹30,000 · online booking, payments and an owner dashboard · prices and team are samples · <a href="../index.html">← back to the plans</a> · <a href="admin.html">open the owner dashboard →</a></div>
+<header class="hdr"><div class="wrap">
+ <a class="logo" href="#top">Neha Chawla<small>Makeover · Unisex salon · Academy</small></a>
+ <nav class="nav" id="nav"><a href="#services">Services</a><a href="#book">Book online</a><a href="#visit">Visit</a><a href="admin.html">Owner login</a></nav>
+ <a class="btn b-plum hide-m" href="#book">Book now</a>
+ <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="rv"><span class="ov">Book online · pay securely · Swaroop Nagar</span>
+  <h1 class="d" style="margin-top:14px">Pick your look. <em>Lock your slot.</em></h1>
+  <p>Choose the service, your artist and a time that's actually free, then pay a small advance online. You get an instant confirmation; no calls, no waiting for a reply.</p>
+  <div class="ctas"><a class="btn b-plum" href="#book">Book an appointment</a><a class="btn b-line" href="#services">Browse services</a></div>
+  <div class="trust"><span><b>4.6★</b> on Google (321)</span><span><b>Instant</b> confirmation</span><span><b>Secure</b> payments via Razorpay</span></div></div>
+ <div class="hcard rv"><div class="ph"><img src="../img/makeup-engagement.jpg" alt="Engagement makeup by the studio"></div>
+  <div class="ticket"><small>Next free slots today</small><b>Party makeup</b><div class="sl"><span>4:00</span><span class="on">5:30</span><span>7:00</span></div></div></div>
+</div></section>
+
+<section class="sec wrap" id="services" style="padding-top:60px"><div class="sh"><div><span class="ov">Services</span><h2 class="d">Tap a service <em>to start.</em></h2></div><p>Prices shown are samples for this preview.</p></div><div class="svgrid" id="svgrid"></div></section>
+
+<section class="sec wrap" id="book" style="padding-top:20px">
+ <div class="sh"><div><span class="ov">Book online</span><h2 class="d">Your appointment, <em>in 4 steps.</em></h2></div></div>
+ <div class="book">
+  <div>
+   <div class="steps" id="steps"><button data-s="1" class="on"><i>1</i>Services</button><button data-s="2"><i>2</i>Artist</button><button data-s="3"><i>3</i>Date & time</button><button data-s="4"><i>4</i>Details & pay</button></div>
+   <div class="panel" id="panel"></div>
+  </div>
+  <aside class="sum" id="sum"></aside>
+ </div>
+</section>
+
+<section class="wrap" style="padding-bottom:40px"><div class="adm rv"><div><span class="ov">For the studio</span><h3 class="d" style="font-size:34px;margin-top:6px">Every booking lands in <em>your dashboard.</em></h3><p class="tc" style="font-size:14.5px;margin-top:6px">Bookings, payments, staff, attendance and salaries, in one place. Book a test slot above, then open the dashboard to see it.</p></div><a class="btn b-ink" href="admin.html">Open owner dashboard →</a></div></section>
+
+<section class="sec wrap" id="visit" style="padding-top:60px"><div class="adm" style="align-items:flex-start"><div><span class="ov">Visit</span><h3 class="d" style="font-size:34px;margin:6px 0 10px">72 Shiv Mandir Road, <em>Swaroop Nagar</em></h3><p style="color:var(--ink2)">Open daily, 8 am – 10 pm · <a href="tel:+918851709113" style="font-weight:600">88517 09113</a></p></div><div class="ctas"><a class="btn b-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Neha+Chawlas+Makeover+%26+Academy+Swaroop+Nagar">Directions</a><a class="btn b-wa" data-wa>WhatsApp</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div class="big">Neha <em>Chawla</em></div><div class="fg"><div><h6>Studio</h6><p>72 Shiv Mandir Road<br>Swaroop Nagar, Delhi<br>Open daily, 8 am – 10 pm</p></div><div><h6>Book</h6><a href="#book">Book online</a><a data-wa>WhatsApp</a></div><div><h6>Owner</h6><a href="admin.html">Dashboard login</a></div><div><h6>Follow</h6><a target="_blank" rel="noopener" href="https://www.instagram.com/neha_makeoversacademy/">Instagram</a></div></div><p class="fine">Design preview by Kavimir (Plan 3). Photos from the studio's Instagram. Prices, artists and slots are SAMPLES. No real payment is taken; the Razorpay screen is a design mock of the integration.</p></div></footer>
+
+<div class="rz" id="rz"><div class="rzb">
+ <div class="rzh"><span class="lg2">N</span><div><b>Neha Chawla's Makeover</b><small>Appointment advance</small></div><span class="amt" id="rzAmt"></span></div>
+ <div class="rzc" id="rzc"><h6>Pay using</h6>
+  <div class="rm on" data-m="UPI"><span class="ic" style="background:#5F259F">UPI</span>UPI · Google Pay, PhonePe, Paytm</div>
+  <div class="rm" data-m="Card"><span class="ic" style="background:#1A1F71">💳</span>Card · Visa, Mastercard, RuPay</div>
+  <div class="rm" data-m="Netbanking"><span class="ic" style="background:#0F7B6C">🏦</span>Netbanking</div>
+  <div class="rm" data-m="Wallet"><span class="ic" style="background:#E0A21B">👛</span>Wallets</div>
+  <button class="rzpay" id="rzPay">Pay now</button>
+  <button style="width:100%;margin-top:8px;font-size:13px;color:#888" id="rzX">Cancel</button>
+ </div>
+ <div class="rzproc" id="rzproc"><div class="spin"></div><b>Processing payment…</b><p style="color:#888;font-size:13px;margin-top:6px">Preview only, no money moves</p></div>
+ <div class="rzf"><span>🔒 Secured by Razorpay</span><span>Test mode</span></div>
+</div></div>
+<div class="ok" id="ok"></div>
+<a class="fab" data-wa aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg></a>
+
+<script src="../assets/data.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rupee=n=>'₹'+Number(n).toLocaleString('en-IN');
+const DUR={makeup:90,hair:120,nails:60,lashes:75,pmu:120,skin:60};
+const ARTISTS=[{id:'any',n:'Any available artist',r:'Fastest slot',c:'#9A8290',i:'✦'},{id:'neha',n:'Neha',r:'Founder · lead makeup artist',c:'#A1286A',i:'N'},{id:'hair',n:'Senior hair stylist',r:'Keratin, colour, cuts',c:'#7C1B50',i:'H'},{id:'nail',n:'Nail artist',r:'Extensions & nail art',c:'#C9A45C',i:'N'},{id:'lash',n:'Lash & PMU artist',r:'Lashes, brows, lips',c:'#5B3A4D',i:'L'},{id:'skin',n:'Skin therapist',r:'Facials & clean-ups',c:'#B46A8C',i:'S'}];
+const B={items:[],artist:'any',day:0,slot:'',pay:'adv',step:1,name:'',phone:'',note:''};
+$$('[data-wa]').forEach(a=>{a.href=NC.wa();a.target='_blank';a.rel='noopener'});
+$('#svgrid').innerHTML=SVC.map(s=>`<button class="sg ${s.img?'':'nt'}" data-cat="${s.id}">${s.img?`<img src="../img/${s.img}.jpg" alt="${s.name}" loading="lazy">`:`<span class="bg">${s.name}</span>`}<span class="t"><b>${s.name}</b><small>from ${rupee(Math.min(...s.items.map(i=>i[1])))} <span class="samp" style="background:rgba(255,255,255,.8)">sample</span></small></span></button>`).join('');
+let CAT='makeup';
+$('#svgrid').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;B.step=1;draw();$('#book').scrollIntoView({behavior:'smooth'})};
+const key=(c,i)=>c+':'+i,item=k=>{const[c,i]=k.split(':');const s=SVC.find(x=>x.id===c);return{name:s.items[i][0],price:s.items[i][1],cat:s.name,dur:DUR[c]}};
+const total=()=>B.items.reduce((s,k)=>s+item(k).price,0),mins=()=>B.items.reduce((s,k)=>s+item(k).dur,0);
+const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const SLOTS=['08:00','09:30','11:00','12:30','14:00','15:30','17:00','18:30','20:00'];
+const taken=(d,s)=>((d*7+SLOTS.indexOf(s)*3+(B.artist.length))%5===0)||(d===0&&SLOTS.indexOf(s)<4);
+function draw(){
+ $$('#steps button').forEach(b=>{const k=+b.dataset.s;b.className=k===B.step?'on':k<B.step?'dn':''});
+ const P=$('#panel');
+ if(B.step===1){P.innerHTML=`<h3>Choose services</h3><p class="tc">Pick one or more. Sample prices.</p><div class="cats">${SVC.map(s=>`<button data-c="${s.id}" class="${s.id===CAT?'on':''}">${s.name}</button>`).join('')}</div><div class="svl">${SVC.find(s=>s.id===CAT).items.map((it,i)=>{const k=key(CAT,i),on=B.items.includes(k);return`<div class="sv ${on?'on':''}" data-k="${k}" role="checkbox" aria-checked="${on}" tabindex="0"><div><b>${it[0]}</b><small>${DUR[CAT]} min</small></div><span class="pr">${rupee(it[1])}<span class="samp">sample</span></span><span class="ck">${on?'✓':''}</span></div>`}).join('')}</div><div class="nav2"><span></span><button class="btn b-plum" data-go="2" ${B.items.length?'':'disabled style="opacity:.4"'}>Next: choose artist →</button></div>`}
+ if(B.step===2){P.innerHTML=`<h3>Choose your artist</h3><p class="tc">Sample team for the preview.</p><div class="arts">${ARTISTS.map(a=>`<button class="art ${a.id===B.artist?'on':''}" data-a="${a.id}"><span class="av" style="background:${a.c}">${a.i}</span><span><b>${a.n}</b><small>${a.r}</small></span></button>`).join('')}</div><div class="nav2"><button class="btn b-line" data-go="1">← Back</button><button class="btn b-plum" data-go="3">Next: pick a time →</button></div>`}
+ if(B.step===3){P.innerHTML=`<h3>Pick a date & time</h3><p class="tc">Greyed-out times are already booked.</p><div class="days">${days.map((d,i)=>`<button class="day ${i===B.day?'on':''}" data-d="${i}">${d.toLocaleDateString('en-IN',{weekday:'short'})}<b>${d.getDate()}</b>${d.toLocaleDateString('en-IN',{month:'short'})}</button>`).join('')}</div><div class="slots">${SLOTS.map(s=>`<button class="slot ${s===B.slot?'on':''}" data-t="${s}" ${taken(B.day,s)?'disabled':''}>${s}</button>`).join('')}</div><p class="lg">Your appointment takes about ${mins()} min.</p><div class="nav2"><button class="btn b-line" data-go="2">← Back</button><button class="btn b-plum" data-go="4" ${B.slot?'':'disabled style="opacity:.4"'}>Next: details →</button></div>`}
+ if(B.step===4){P.innerHTML=`<h3>Your details</h3><div class="f2"><div class="fld"><label for="bn">Name *</label><input id="bn" value="${B.name}" placeholder="Full name" autocomplete="name"></div><div class="fld"><label for="bp">Mobile *</label><input id="bp" value="${B.phone}" placeholder="10-digit number" inputmode="numeric" autocomplete="tel"></div></div><div class="fld"><label for="bt">Notes for the artist</label><textarea id="bt" placeholder="Event, outfit colour, allergies…">${B.note}</textarea></div>
+ <p class="fld"><label>Payment</label></p><div class="payopt"><button class="po ${B.pay==='adv'?'on':''}" data-p="adv"><b>Pay 20% advance now</b><small>${rupee(Math.round(total()*.2))} today, rest at the studio</small></button><button class="po ${B.pay==='full'?'on':''}" data-p="full"><b>Pay in full</b><small>${rupee(total())} now, nothing at the studio</small></button></div><p class="err" id="berr">Please add your name and a 10-digit mobile number.</p>
+ <div class="nav2"><button class="btn b-line" data-go="3">← Back</button><button class="btn b-plum" id="toPay">Pay ${rupee(due())} securely →</button></div>`;
+ ['bn','bp','bt'].forEach(id=>$('#'+id).oninput=e=>{B[{bn:'name',bp:'phone',bt:'note'}[id]]=e.target.value})}
+ drawSum();
+}
+const due=()=>B.pay==='adv'?Math.round(total()*.2):total();
+function drawSum(){const a=ARTISTS.find(x=>x.id===B.artist),d=days[B.day];
+ $('#sum').innerHTML=`<span class="ov" style="color:var(--blush)">Your appointment</span><h4 style="margin:6px 0 10px">${B.items.length?B.items.length+' service'+(B.items.length>1?'s':''):'Nothing yet'}</h4>${B.items.length?B.items.map(k=>{const it=item(k);return`<div class="ln"><span>${it.name}<br><small style="color:#B79AAA">${it.cat} · ${it.dur} min</small></span><b>${rupee(it.price)}</b></div>`}).join('')+`<div class="ln"><span>Artist</span><b>${a.n}</b></div><div class="ln"><span>When</span><b>${B.slot?d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+', '+B.slot:'Pick a slot'}</b></div><div class="tot"><span>Total</span><span>${rupee(total())}</span></div>`:`<p class="empty">Pick a service to start. Your booking builds here as you go.</p>`}<div class="sec2">🔒 Payments secured by Razorpay</div>`}
+$('#panel').addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c){CAT=c.dataset.c;draw();return}
+ const k=e.target.closest('[data-k]');if(k){const v=k.dataset.k;B.items=B.items.includes(v)?B.items.filter(x=>x!==v):[...B.items,v];draw();return}
+ const a=e.target.closest('[data-a]');if(a){B.artist=a.dataset.a;B.slot='';draw();return}
+ const d=e.target.closest('[data-d]');if(d){B.day=+d.dataset.d;B.slot='';draw();return}
+ const t=e.target.closest('[data-t]');if(t&&!t.disabled){B.slot=t.dataset.t;draw();return}
+ const p=e.target.closest('[data-p]');if(p){B.pay=p.dataset.p;draw();return}
+ const g=e.target.closest('[data-go]');if(g&&!g.disabled){B.step=+g.dataset.go;draw();$('#book').scrollIntoView({behavior:'smooth'});return}
+ if(e.target.closest('#toPay')){const ok=B.name.trim()&&/^[6-9]\d{9}$/.test(B.phone.replace(/\D/g,'').slice(-10));$('#berr').style.display=ok?'none':'block';if(ok){$('#rzAmt').textContent=rupee(due());$('#rzc').style.display='';$('#rzproc').style.display='none';$('#rz').classList.add('on')}}
+});
+$('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const k=e.target.closest('[data-k]');if(k){e.preventDefault();k.click()}}});
+$('#steps').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=+b.dataset.s;if(s===1||(s===2&&B.items.length)||(s===3&&B.items.length)||(s===4&&B.slot)){B.step=s;draw()}};
+$$('.rm').forEach(m=>m.onclick=()=>{$$('.rm').forEach(x=>x.classList.toggle('on',x===m))});
+$('#rzX').onclick=()=>$('#rz').classList.remove('on');
+$('#rzPay').onclick=()=>{$('#rzc').style.display='none';$('#rzproc').style.display='block';setTimeout(()=>{$('#rz').classList.remove('on');confirmB()},1800)};
+function confirmB(){
+ const id='NC'+(2400+Math.floor(Math.random()*500)),d=days[B.day],a=ARTISTS.find(x=>x.id===B.artist),meth=$('.rm.on').dataset.m;
+ const rec={id,name:B.name.trim(),phone:B.phone,services:B.items.map(k=>item(k).name).join(', '),artist:a.n,date:d.toISOString().slice(0,10),time:B.slot,total:total(),paid:due(),method:meth,status:'Confirmed',src:'Website',ts:Date.now()};
+ try{const L=JSON.parse(localStorage.getItem('nc_bookings')||'[]');L.unshift(rec);localStorage.setItem('nc_bookings',JSON.stringify(L))}catch(e){}
+ $('#ok').innerHTML=`<div class="okin"><div class="tick"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E8E3E" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><span class="ov">Booking confirmed</span><h2 class="d" style="margin-top:8px">See you <em>soon, ${rec.name.split(' ')[0]}.</em></h2><p style="color:var(--ink2);margin-top:10px">A confirmation would go to your WhatsApp and SMS.</p>
+ <div class="tk"><div class="r"><span>Booking ID</span><b>${id}</b></div><div class="r"><span>Services</span><b style="text-align:right">${rec.services}</b></div><div class="r"><span>Artist</span><b>${rec.artist}</b></div><div class="r"><span>When</span><b>${d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}, ${rec.time}</b></div><div class="r"><span>Paid now (${meth})</span><b>${rupee(rec.paid)}</b></div><div class="r" style="border:0"><span>Due at studio</span><b>${rupee(rec.total-rec.paid)}</b></div></div>
+ <div class="ctas" style="justify-content:center"><a class="btn b-ink" href="admin.html">See it in the owner dashboard →</a><button class="btn b-line" onclick="location.reload()">Book another</button></div><p class="tc" style="margin-top:20px">Design preview: no payment was taken. Prices and team are samples.</p></div>`;
+ $('#ok').classList.add('on');scrollTo(0,0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),2500);
+draw();
+</script>
+</body></html>
